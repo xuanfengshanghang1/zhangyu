@@ -217,6 +217,9 @@
 })();
 
 /* 百度统计（tongji.baidu.com）——站内全站统一在此加载，勿删 */
+/* 只在正式域名下注入统计：本机预览(127.0.0.1/localhost)不进百度统计，避免 Bot/开发流量污染后台 */
+var __zyProd = location.hostname === "www.zhangyudaihuo.cn" || location.hostname === "zhangyudaihuo.cn";
+if (__zyProd) {
 window._hmt = window._hmt || [];
 (function () {
   var hm = document.createElement("script");
@@ -225,3 +228,4 @@ window._hmt = window._hmt || [];
   var s = document.getElementsByTagName("script")[0];
   s.parentNode.insertBefore(hm, s);
 })();
+}
