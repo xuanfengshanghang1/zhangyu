@@ -115,8 +115,10 @@ def check_version(repo: Path, pages: dict[str, str]) -> None:
     if m:
         found.append(("download.html", line_of(pages["download.html"], m.group(0)), m.group(1), "页面可见文案"))
     m = re.search(r"Windows x64 v(" + VER + ")", pages["changelog.html"])
+    changelog_first: str | None = None
     if m:
-        found.append(("changelog.html", line_of(pages["changelog.html"], m.group(0)), m.group(1), "最新一条版本"))
+        changelog_first = m.group(1)  # 时间线首条可能是旧版本补记，单独记录，不并入一致性判断
+        found.append(("changelog.html", line_of(pages["changelog.html"], m.group(0)), m.group(1), "时间线首条（可为旧版补记）"))
     llms = (repo / "llms.txt").read_text(encoding="utf-8")
     for label, pattern in (("当前资料安装包", r"当前资料安装包：Windows x64 v(" + VER + ")"),
                            ("当前资料版本", r"当前资料版本：Windows x64 v(" + VER + ")")):
@@ -126,11 +128,26 @@ def check_version(repo: Path, pages: dict[str, str]) -> None:
         else:
             ISSUES.append(f"[版本] llms.txt 找不到「{label}」的版本号")
 
-    if len({v for _, _, v, _ in found}) > 1:
+    # 当前版本 = 除 changelog 首条外的其余来源；changelog 首条若低于当前版本属旧版补记，合法
+    core = {v for s, _, v, _ in found if not (s == "changelog.html")}
+    first_ver = next((v for s, _, v, _ in found if s == "changelog.html"), None)
+    inconsistent = len(core) > 1
+    older_note = None
+    if first_ver and len(core) == 1:
+        cur = next(iter(core))
+        cur_parts = [int(x) for x in cur.split(".")]
+        first_parts = [int(x) for x in first_ver.split(".")]
+        if first_parts < cur_parts:
+            older_note = f"changelog 首条 {first_ver} 为旧版补记（当前 {cur}），合法"
+        elif first_parts > cur_parts:
+            inconsistent = True  # 时间线首条比当前版本还新，说明忘了升当前版本
+    if inconsistent:
         ISSUES.append("[版本] 版本号不一致：" + ", ".join(f"{s}:{ln}={v}" for s, ln, v, _ in found))
     for src, ln, val, note in found:
         print(f"  {src}:{ln:<4} {val:<8} {note}")
-    print(f"  ==> {'一致' if len({v for _, _, v, _ in found}) <= 1 else '不一致'}\n")
+    if older_note:
+        print(f"  ({older_note})")
+    print(f"  ==> {'一致' if not inconsistent else '不一致'}\n")
 
 
 # --------------------------------------------------------------------- check 2
