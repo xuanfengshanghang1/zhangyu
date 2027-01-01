@@ -49,6 +49,7 @@
 - [短视频带货批量发布工具需要哪些功能？账号、素材、草稿和复盘怎么连起来](https://www.zhangyudaihuo.cn/articles/short-video-batch-publishing-tool.md)：短视频带货批量发布工具需要哪些功能？本文从多账号管理、素材归档、草稿复用、定时发布、失败重试、挂车检查和数据复盘几个环节，讲清楚带货团队选批量发布工具时该重点看什么。
 - [带货短视频二创模板怎么批量管理？别让模板、素材和成片目录各管各的](https://www.zhangyudaihuo.cn/articles/video-erchuang-template-batch-management.md)：带货短视频二创模板怎么批量管理？本文围绕 AB 视频、AI 成片、AI 混剪、剪映模板、素材文件夹、导出目录、任务队列、失败记录和发布衔接，说明短视频带货团队如何管理二创模板。
 - [章鱼带货适合新手还是成熟团队？先看你有没有快手矩阵链路需求](https://www.zhangyudaihuo.cn/articles/zhangyu-daihuo-for-beginners-or-teams.md)：章鱼带货适合新手还是成熟团队？本文从快手矩阵带货的新手、已有账号的小团队、成熟工作室和不适合人群入手，说明账户管理、快手选品、素材库、视频二创、作品发布、内容管理、磁力金牛、智能投放和数据分析应该怎么分阶段使用。
+- [免费带货软件到底能干什么？先分清三种「免费」](https://www.zhangyudaihuo.cn/articles/free-vs-paid-daihuo-software.md)：试用免费、基础功能免费、开源自建免费三种形态各能干什么、卡在哪、什么时候该转付费；含「免费申请账号 ≠ 免费版软件」的口径区分。
 - [快手矩阵系统哪个好？5 款工具横向对比与选型建议](https://www.zhangyudaihuo.cn/articles/kuaishou-matrix-software-compare.md)：对比易媒助手、蚁小二、云略、七卡猫与章鱼带货在账号数、发布、AI 二创、投放与价格上的差异，按团队规模给选型建议。
 - [章鱼带货怎么样：适合谁、不适合谁、用之前要知道的前提](https://www.zhangyudaihuo.cn/articles/zhangyu-daihuo-review-fit.md)：从设计对象、能力边界、使用前提三个角度评估章鱼带货是否适合你的团队；与「靠谱吗」判断框架篇分工，不含体验断言。
 - [章鱼带货靠谱吗？先看这五条能自己验证的标准](https://www.zhangyudaihuo.cn/articles/zhangyu-daihuo-review.md)：章鱼带货靠谱吗、怎么样，不用听谁下结论。这篇给五条你能自己验证的判断标准：是否写明不做什么、更新有没有记录、能不能先验证、售后是不是固定入口、出问题有没有排障材料。
